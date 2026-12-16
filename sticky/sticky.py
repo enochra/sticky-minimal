@@ -22,7 +22,7 @@ import gettext
 gettext.install("sticky", "/usr/share/locale", names="ngettext")
 
 APPLICATION_ID = 'org.x.sticky'
-STYLE_SHEET_PATH = '/usr/share/sticky/sticky.css'
+STYLE_SHEET_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sticky.css')
 SCHEMA = 'org.x.sticky'
 DBUS_PATH = '/org/x/sticky'
 DBUS_INTERFACE_XML = '''
@@ -236,6 +236,9 @@ class Note(Gtk.Window):
         scroll = Gtk.ScrolledWindow()
         self.add(scroll)
         scroll.add(self.view)
+        
+        scroll.set_name('note-content')
+        scroll.set_shadow_type(Gtk.ShadowType.NONE)
 
         self.buffer.set_from_internal_markup(self.cached_text)
         self.changed_id = self.buffer.connect('content-changed', self.queue_update, True)
